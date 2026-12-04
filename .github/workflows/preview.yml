@@ -1,0 +1,23 @@
+name: preview-stills
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "optional comma separated frame numbers (empty = one still per shot)"
+        required: false
+        default: ""
+jobs:
+  stills:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 fonts-noto-core
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - run: npx tsx tools/render_stills.ts "${{ github.event.inputs.frames }}"
+      - run: pip install pillow && python3 tools/contact_sheet.py
+      - uses: actions/upload-artifact@v4
+        with: { name: sheets, path: build/sheets, retention-days: 7 }

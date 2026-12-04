@@ -1,0 +1,76 @@
+name: render-video
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: "number of parallel render jobs"
+        required: false
+        default: "20"
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - id: p
+        run: echo "matrix=$(npx tsx tools/frames_plan.ts ${{ github.event.inputs.chunks }})" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJson(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y libnss3 libnspr4 libatk1.0-0t64 libatk-bridge2.0-0t64 libcups2t64 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 libcairo2 fonts-noto-core ffmpeg
+      - run: npm ci
+      - run: npx remotion browser ensure
+      - name: render frames ${{ matrix.a }}-${{ matrix.b }}
+        run: |
+          mkdir -p out
+          npx remotion render src/remotion/index.ts Episode out/chunk_${{ matrix.id }}.mp4 \
+            --frames=${{ matrix.a }}-${{ matrix.b }} --codec=h264 --crf=18 --pixel-format=yuv420p --muted \
+            --concurrency=4 --log=info
+      - uses: actions/upload-artifact@v4
+        with: { name: chunk-${{ matrix.id }}, path: out/chunk_${{ matrix.id }}.mp4, retention-days: 3 }
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg python3-numpy
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { pattern: chunk-*, path: chunks, merge-multiple: true }
+      - name: audio mix (narration + low-volume sfx + ambience beds)
+        run: |
+          npx tsx tools/export_timeline.ts
+          python3 tools/mix_audio.py
+      - name: concat + mux
+        run: |
+          ls chunks | sort | sed "s#^#file 'chunks/#; s#\$#'#" > list.txt
+          cat list.txt | head -3
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy build/video_only.mp4
+          ffmpeg -y -i build/video_only.mp4 -i build/audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest build/final.mp4
+          ls -la build/final.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: final-video, path: build/final.mp4, retention-days: 30 }
+      - name: publish release
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          gh release create "video-${{ github.run_number }}" build/final.mp4 --title "Final video (run ${{ github.run_number }})" --notes "Rendered with Remotion on GitHub Actions. Narration + low-volume SFX mixed by tools/mix_audio.py" || true

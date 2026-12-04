@@ -1,0 +1,14 @@
+- Chickens demanding food.ogg — Public domain — https://commons.wikimedia.org/wiki/File:Chickens_demanding_food.ogg
+- Hen announcing shes lain an egg.ogg — Public domain — https://commons.wikimedia.org/wiki/File:Hen_announcing_shes_lain_an_egg.ogg
+- Hens leaving coop.ogg — Public domain — https://commons.wikimedia.org/wiki/File:Hens_leaving_coop.ogg
+- Medium rooster crowing.ogg — Public domain — https://commons.wikimedia.org/wiki/File:Medium_rooster_crowing.ogg
+- Thunder 01.ogg — CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Thunder_01.ogg
+- Rain on a veranda and t.ogg — Public domain — https://commons.wikimedia.org/wiki/File:Rain_on_a_veranda_and_t.ogg
+- Bicycle-bell-3.wav — CC0 — https://commons.wikimedia.org/wiki/File:Bicycle-bell-3.wav
+- Door handle creaking.ogg — Public domain — https://commons.wikimedia.org/wiki/File:Door_handle_creaking.ogg
+- Rusty metal door clasp.ogg — Public domain — https://commons.wikimedia.org/wiki/File:Rusty_metal_door_clasp.ogg
+- Barking of a dog.ogg — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Barking_of_a_dog.ogg
+- Woman crying.ogg — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Woman_crying.ogg
+- Man Crying .ogg — CC BY 3.0 — https://commons.wikimedia.org/wiki/File:Man_Crying_.ogg
+- Birdsong volga st.ogg — CC BY 4.0 — https://commons.wikimedia.org/wiki/File:Birdsong_volga_st.ogg
+- Field cricket unedited.ogg — CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Field_cricket_unedited.ogg
