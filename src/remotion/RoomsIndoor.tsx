@@ -299,9 +299,9 @@ export const BedroomBack: React.FC<RP> = ({ f, e }) => {
       <rect x={1290} y={128} width={430} height={14} rx={6} fill="#6e4a32" stroke={INK} strokeWidth={5} />
       {/* bed (headboard left) */}
       <rect x={60} y={430} width={46} height={400} rx={10} fill="#8a5a38" stroke={INK} strokeWidth={6} />
-      <path d="M 106,730 L 170,664 L 1100,664 L 1190,730 Z" fill="#e9dfd2" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M 106,730 L 170,664 L 900,664 L 960,730 Z" fill="#e9dfd2" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
       <ellipse cx={250} cy={668} rx={110} ry={30} fill="#fffaf0" stroke={INK} strokeWidth={5} />
-      <rect x={1160} y={560} width={34} height={270} rx={8} fill="#8a5a38" stroke={INK} strokeWidth={6} />
+      <rect x={940} y={590} width={34} height={240} rx={8} fill="#8a5a38" stroke={INK} strokeWidth={6} />
       {/* bedside table, lamp, clock */}
       <g>
         <Box x={1210} y={690} w={170} h={140} fill="#8a5a38" r={6} />
@@ -332,9 +332,9 @@ export const BedroomBack: React.FC<RP> = ({ f, e }) => {
 };
 export const BedroomMid: React.FC<RP> = () => (
   <g>
-    <rect x={100} y={724} width={1090} height={36} rx={6} fill="#9a7650" stroke={INK} strokeWidth={5} />
+    <rect x={100} y={724} width={870} height={36} rx={6} fill="#9a7650" stroke={INK} strokeWidth={5} />
     <rect x={120} y={760} width={26} height={74} fill="#6e4528" stroke={INK} strokeWidth={5} />
-    <rect x={1130} y={760} width={26} height={74} fill="#6e4528" stroke={INK} strokeWidth={5} />
+    <rect x={920} y={760} width={26} height={74} fill="#6e4528" stroke={INK} strokeWidth={5} />
   </g>
 );
 

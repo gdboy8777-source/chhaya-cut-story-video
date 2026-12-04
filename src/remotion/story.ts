@@ -155,7 +155,7 @@ export const ENTRIES: EntryIn[] = [
   { p: 116, set: "road", tod: "night", who: ["mourner"], at: { mourner: { x: 1000, prop: "torch" } }, emo: { mourner: "worried" }, target: { mourner: "floor" } },
   { p: 118, set: "hospital", tod: "night", who: ["ma", "doctor", "neighbor"], at: { doctor: { x: 1130 }, neighbor: { x: 1300 } }, emo: { ma: "sleep", doctor: "sad", neighbor: "sad" }, target: { doctor: "floor", neighbor: "floor" }, dip: 20 },
   { p: 119, set: "bedroom", tod: "dawn", who: ["ami", "wife"], emo: { ami: "tired", wife: "sleep" }, target: { ami: "phone" }, dip: 30 },
-  { p: 124, set: "hospital", tod: "day", who: ["ma", "bou", "pola", "ami"], at: { ami: { x: 1180 }, pola: { x: 1290 }, bou: { x: 800 } }, emo: { ma: "tired", bou: "cry", pola: "sad", ami: "worried" }, target: { ami: "ma", bou: "floor", pola: "ami", ma: "bou" }, dip: 26 },
+  { p: 124, set: "hospital", tod: "day", who: ["ma", "bou", "pola", "ami"], at: { ami: { x: 1260 }, pola: { x: 1420 }, bou: { x: 1040 } }, emo: { ma: "tired", bou: "cry", pola: "sad", ami: "worried" }, target: { ami: "ma", bou: "floor", pola: "ami", ma: "bou" }, dip: 26 },
   { p: 129, set: "morgue", tod: "day", who: ["ma", "bou", "ami", "police"], emo: { ma: "sad", bou: "cry", ami: "sad", police: "tired" }, target: { ma: "body", bou: "body", ami: "ma", police: "ma" }, dip: 24 },
   { p: 154, set: "courtyard", tod: "day", who: ["ami", "bou", "pola", "uncle", "mourner", "neighbor"], at: { ami: { x: 1020 }, bou: { x: 1230 }, pola: { x: 1380 }, uncle: { x: 460 }, mourner: { x: 1700 }, neighbor: { x: 380, y: 960 } }, emo: { ami: "sad", bou: "cry", pola: "sad", uncle: "sad", mourner: "sad", neighbor: "sad" }, target: { ami: "janaza", bou: "janaza", pola: "janaza", uncle: "janaza", mourner: "janaza", neighbor: "janaza" }, fx: ["janaza"], dip: 24 },
   { p: 158, set: "grave", tod: "day", who: ["uncle", "mourner", "neighbor", "ami", "bou", "pola", "ma"], emo: { uncle: "sad", mourner: "sad", neighbor: "sad", ami: "sad", bou: "cry", pola: "sad", ma: "grumpy" }, target: { uncle: "grave", mourner: "grave", neighbor: "grave", ami: "grave", bou: "grave", pola: "grave", ma: "far" }, dip: 24 },
@@ -233,7 +233,7 @@ export const GAZE: [number, number, CharId, string][] = [
 
 // ───────── movement: [fromP, toP, who, x0, x1, (y0, y1)] — walk between positions ─────────
 export const MOVES: [number, number, CharId, number, number, number?, number?][] = [
-  [24, 24, "ami", 790, 900, 745, 945], [125, 126, "pola", 1580, 1290, 968, 968], [124, 124, "ami", 1710, 1180, 770, 945],
+  [24, 24, "ami", 790, 900, 745, 945], [125, 126, "pola", 1640, 1420, 968, 968], [124, 124, "ami", 1710, 1260, 770, 945],
   [113, 113, "choto", -300, 1320, 905, 905], [79, 79, "neighbor", 640, 640], [118, 118, "neighbor", 2000, 1300],
   [164, 164, "ma", 1500, 900],
 ];
