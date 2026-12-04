@@ -43,7 +43,10 @@ jobs:
             --frames=${{ matrix.a }}-${{ matrix.b }} --codec=h264 --crf=18 --pixel-format=yuv420p --muted \
             --concurrency=4 --log=info
       - uses: actions/upload-artifact@v4
-        with: { name: chunk-${{ matrix.id }}, path: out/chunk_${{ matrix.id }}.mp4, retention-days: 3 }
+        with:
+          name: chunk-${{ matrix.id }}
+          path: out/chunk_${{ matrix.id }}.mp4
+          retention-days: 3
 
   assemble:
     needs: render
@@ -56,7 +59,10 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg python3-numpy
       - run: npm ci
       - uses: actions/download-artifact@v4
-        with: { pattern: chunk-*, path: chunks, merge-multiple: true }
+        with:
+          pattern: chunk-*
+          path: chunks
+          merge-multiple: true
       - name: audio mix (narration + low-volume sfx + ambience beds)
         run: |
           npx tsx tools/export_timeline.ts
@@ -69,8 +75,12 @@ jobs:
           ffmpeg -y -i build/video_only.mp4 -i build/audio.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest build/final.mp4
           ls -la build/final.mp4
       - uses: actions/upload-artifact@v4
-        with: { name: final-video, path: build/final.mp4, retention-days: 30 }
+        with:
+          name: final-video
+          path: build/final.mp4
+          retention-days: 30
       - name: publish release
-        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "video-${{ github.run_number }}" build/final.mp4 --title "Final video (run ${{ github.run_number }})" --notes "Rendered with Remotion on GitHub Actions. Narration + low-volume SFX mixed by tools/mix_audio.py" || true
