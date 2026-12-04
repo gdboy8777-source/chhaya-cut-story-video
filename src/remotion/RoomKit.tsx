@@ -175,9 +175,8 @@ export const Foreground: React.FC<{ kind: "pot" | "leaves" | "none"; f: number }
   if (kind === "leaves")
     return (
       <g opacity={0.95}>
-        <Leaf x={-120} y={1010} s={1.7} rot={-24} f={f} />
-        <Leaf x={-60} y={1130} s={1.5} rot={-48} f={f} />
-        <Leaf x={2050} y={1030} s={-1.7} rot={-26} f={f} />
+        <Leaf x={-330} y={1060} s={1.3} rot={-30} f={f} />
+        <Leaf x={2250} y={1070} s={-1.3} rot={-30} f={f} />
       </g>
     );
   return (

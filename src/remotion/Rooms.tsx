@@ -37,7 +37,7 @@ export const MidLayer: React.FC<RP> = ({ f, e }) => {
 
 export const FrontLayer: React.FC<RP> = ({ f, e }) => {
   const bg = SETS[e.set].bg;
-  const kind = bg === "courtyard" || bg === "grave" ? "leaves" : bg === "village" || bg === "flat" || bg === "bedroom" ? "pot" : "none";
+  const kind = bg === "courtyard" || bg === "grave" ? "leaves" : "none";
   return <Foreground kind={kind} f={f} />;
 };
 

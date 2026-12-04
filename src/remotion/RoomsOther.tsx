@@ -357,6 +357,7 @@ export const RoadBack: React.FC<RP> = ({ f }) => {
 /** truck, impact, wreck: all keyed to the narration (IMPACT_FRAME) */
 export const RoadFx: React.FC<RP> = ({ f, e }) => {
   if (e.set !== "road") return null;
+  const van = e.who.includes("ma") && e.who.includes("neighbor");
   const t0 = PF[114].s + 6;
   const IMP_X = 1330;
   const prog = (f - t0) / (IMPACT_FRAME - t0);
@@ -368,6 +369,21 @@ export const RoadFx: React.FC<RP> = ({ f, e }) => {
   const lit = showTruck && f < IMPACT_FRAME + 30;
   return (
     <g>
+      {van && (
+        <g>
+          <path d="M 880,846 L 690,806" stroke={INK} strokeWidth={10} strokeLinecap="round" />
+          <path d="M 880,846 L 690,806" stroke="#b08a50" strokeWidth={5} strokeLinecap="round" />
+          <rect x={870} y={832} width={310} height={30} rx={5} fill="#a07a52" stroke={INK} strokeWidth={6} />
+          <rect x={880} y={862} width={290} height={14} fill="#7a5a3c" stroke={INK} strokeWidth={4} />
+          {[930, 1120].map((x) => (
+            <g key={x} transform={`translate(${x},${900 + Math.sin(f / 3 + x) * 1.5})`}>
+              <circle r={40} fill="#1c1c24" stroke={INK} strokeWidth={6} />
+              <circle r={16} fill="#8a8a96" stroke={INK} strokeWidth={4} />
+              {[0, 1, 2].map((k) => <line key={k} x1={0} y1={0} x2={Math.cos(f / 5 + k * 1.05) * 36} y2={Math.sin(f / 5 + k * 1.05) * 36} stroke="#8a8a96" strokeWidth={3} />)}
+            </g>
+          ))}
+        </g>
+      )}
       {showTruck && (
         <g transform={`translate(${front},0)`}>
           {/* headlight beam */}

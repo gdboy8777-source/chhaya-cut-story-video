@@ -30,7 +30,7 @@ export const Bubbles: React.FC<{ frame: number; project: (p: Pt) => Pt }> = ({ f
         const head = project(headTopPos(anchorId, f, e));
         const half = w / 2;
         const cx = clamp(head.x, 36 + half, W - 36 - half);
-        const bottom = clamp(head.y - 30, h + 36, H - 40);
+        const bottom = clamp(head.y - 30, h + 100, H - 40);
         const tailBase = clamp(head.x - (cx - half), 56, w - 56);
         const off = clamp(head.x - (cx - half) - tailBase, -70, 70);
 

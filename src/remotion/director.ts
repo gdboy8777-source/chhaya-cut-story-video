@@ -128,7 +128,7 @@ function shotFor(e: Entry, p: number): CamKey {
     const toPl = line.to ? e.place[line.to] : undefined;
     const dir = toPl ? Math.sign(toPl.x - pl.x) : 0;
     const cx = pl.x + dir * (toPl ? Math.min(170, Math.abs(toPl.x - pl.x) * 0.3) : 0);
-    const cy = headTop(pl) + (470 - h) / z;
+    const cy = headTop(pl) + (540 - h) / z;
     return { f: 0, cx, cy, z };
   }
   const foc = FOC.filter(([q]) => q <= p && q >= e.p).pop()?.[1];

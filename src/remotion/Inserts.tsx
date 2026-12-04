@@ -89,7 +89,7 @@ export const Insert: React.FC<{ kind: InsKind; t: number; f: number }> = ({ kind
           <rect x={-400} y={-300} width={2720} height={1700} fill="#4a3a30" />
           <rect x={-400} y={780} width={2720} height={400} fill="#6e4a32" />
           <circle cx={960} cy={560} r={560} fill="#ffd98a" opacity={0.14} />
-          <g transform="translate(960,640)">
+          <g transform="translate(960,700) scale(1.45)">
             <rect x={-330} y={-170} width={660} height={300} rx={14} fill="#8d9097" stroke={INK} strokeWidth={9} />
             <rect x={-300} y={-140} width={600} height={240} rx={8} fill="#2b1d33" />
             {/* money and the school-admission slip */}
