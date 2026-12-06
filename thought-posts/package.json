@@ -1,0 +1,13 @@
+{
+  "name": "chhaya-cut-thought-posts",
+  "version": "1.0.0",
+  "description": "Chhaya-Cut art style: 100 thought-provoking Facebook post images (code-generated, Bengali)",
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs",
+    "render:range": "node render.mjs 1 100"
+  },
+  "dependencies": {
+    "sharp": "^0.34.3"
+  }
+}
